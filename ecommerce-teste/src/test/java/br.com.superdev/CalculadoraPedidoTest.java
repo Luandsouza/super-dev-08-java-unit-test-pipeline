@@ -20,4 +20,40 @@ public class CalculadoraPedidoTest {
         assertEquals(30.00, subtotal, 0.001);
     }
 
+    @Test
+    void deveCalcularSubtotalQuandoPrecoDezenoveNocentaQuantidadeDois(){
+        CalculadoraPedido calculadora = new CalculadoraPedido();
+        double subtotal = calculadora.calcularSubtotal(19.90, 2);
+        assertEquals(39.80, subtotal, 0.001);
+    }
+
+    @Test
+    void deveCalcularSubtotalQuandoPrecoDezeCinquentaQuantidadeTres(){
+        CalculadoraPedido calculadora = new CalculadoraPedido();
+        double subtotal = calculadora.calcularSubtotal(12.50, 3);
+        assertEquals(37.50, subtotal, 0.001);
+    }
+
+
+    @Test
+    void deveCalcularDescontoQuandoValorCemEPercentualDez() {
+        CalculadoraPedido calculadora = new CalculadoraPedido();
+        double desconto = calculadora.calcularDesconto(100.00, 10);
+        assertEquals(10.00, desconto, 0.001);
+    }
+    @Test
+    void deveCalcularDescontoQuandoValorDuzentosEPercentualVinte() {
+        CalculadoraPedido calculadora = new CalculadoraPedido();
+        double desconto = calculadora.calcularDesconto(200.00, 20);
+        assertEquals(40.00, desconto, 0.001);
+    }
+
+    @Test
+    void deveCalcularDescontoQuandoValorCinquentaEPercentualQuinze() {
+        CalculadoraPedido calculadora = new CalculadoraPedido();
+        double desconto = calculadora.calcularDesconto(50.00, 15);
+        assertEquals(7.50, desconto, 0.001);
+        }
+    }
+
 }
