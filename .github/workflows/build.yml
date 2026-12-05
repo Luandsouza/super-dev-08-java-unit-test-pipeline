@@ -7,7 +7,7 @@ on:
 
 jobs:
   build-aplicacao:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - name: Clonar o projeto
         uses: actions/checkout@v7
@@ -19,6 +19,19 @@ jobs:
       - name: Compilar o projeto
         working-directory: ./ecommerce-teste
         run: mvn -B compile
+  testes-aplicacao:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Clonar
+        uses: actions/checkout@v7
+      - name: Instalar o java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 26
+      - name: Executar os testes
+        working-directory: ./ecommerce-teste
+        run: mvn -B test
 # git add.
-# git commit -m "feature: adicionado workfjow de compilação do projeto"
+# git commit -m "feature: adicionado teste do projeto"
 # git push origin feature/workflow-build-aplicacao
