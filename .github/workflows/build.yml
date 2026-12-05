@@ -11,6 +11,14 @@ jobs:
     steps:
       - name: Clonar o projeto
         uses: actions/checkout@v7
-# git add .
-# git commit -m "fix: ajustado o workflow adicionando trigger"
-# git push origin fix/worflows
+      - name: Instalar Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '26'
+      - name: Compilar o projeto
+        working-directory: ./ecommerce-teste
+        run: mvn -B compile
+# git add.
+# git commit -m "feature: adicionado workfjow de compilação do projeto"
+# git push origin feature/workflow-build-aplicacao
